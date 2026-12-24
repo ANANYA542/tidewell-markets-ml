@@ -53,7 +53,7 @@ def main():
     cfg = load_config()
     delay = float(cfg["latency"]["feed_delay_ms"] + cfg["latency"]["order_delay_ms"])
     fee_rt = 2 * cfg["costs"]["taker_fee_bp"]
-    ranges = list(BANDS) + [(f, 1.01) for f in FLOORS]
+    ranges = list(dict.fromkeys(list(BANDS) + [(f, 1.01) for f in FLOORS]))   # no range counted twice
     res = {(r, h): [] for r in ranges for h in HOLDS_S}
     days = 0
     for d in iter_days(a.data, a.start, a.end):
